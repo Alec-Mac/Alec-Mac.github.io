@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alec MacGregor, engineering design portfolio</title>
+<meta name="description" content="I design and analyse power and energy systems, from converters on a test bench to the operating limits of Ontario's transmission grid.">
+<meta name="author" content="Alec MacGregor">
+<link rel="canonical" href="https://alec-mac.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alec MacGregor, engineering design portfolio">
+<meta property="og:description" content="I design and analyse power and energy systems, from converters on a test bench to the operating limits of Ontario's transmission grid.">
+<meta property="og:url" content="https://alec-mac.github.io/">
+<meta name="theme-color" content="#f7f8f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312161a'/%3E%3Crect x='6' y='9' width='20' height='3' fill='%23fff'/%3E%3Cpath d='M10 12v9M16 12v11M22 12v9' stroke='%23d9432a' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="name" href="index.html">Alec MacGregor</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="index.html#work">Case studies</a><a href="how-i-work.html">How I work</a><a href="next-steps.html">Next steps</a><a href="resume.html">Resume</a></nav>
+</div></header>
+<main id="main">
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:19px;max-width:44ch}
+.hero .role{font-size:16px;color:var(--mute);margin-bottom:1.2em}
+.sld{position:relative;min-height:360px}
+.sld svg{position:absolute;inset:0;width:100%;height:100%}
+.sld text{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:15px;fill:var(--ink)}
+.sld .lbl2{font-size:13px;fill:var(--mute)}
+.sld a:focus-visible rect.box{stroke:var(--live);stroke-width:3}
+.purpose{border-left:3px solid var(--live);padding:4px 0 4px 16px;margin:1.4em 0 0;font-size:16px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sld{min-height:300px}}
+@media(max-width:600px){.sld{display:none}}
+</style>
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Alec MacGregor</h1>
+<p class="role">Engineering Science, Energy Systems major with a Certificate in Nuclear Engineering, University of Toronto, graduating 2027</p>
+<p class="lede">I design and analyse power and energy systems, from converters on a test bench to the operating limits of Ontario's transmission grid.</p>
+<ul class="creds"><li><b>16 months</b> at the IESO, Power System Limits</li><li><b>40-person</b> power team co-lead, UTWind</li><li><b>ESC470</b> capstone for Posterity Group</li></ul>
+<p class="purpose">This portfolio collects the design work I have done across my degree and reflects on what it says about me as an engineer. It is written for two readers: hiring managers in power systems and nuclear energy, and the ESC470 Energy Systems Capstone Design instructors, for whom it is my design portfolio and reflection.</p>
+<p class="printonly">This is a printed copy of the website at https://alec-mac.github.io, where the case studies and figures are easier to navigate.</p>
+</div>
+<div class="sld" id="sld" aria-hidden="true"></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;text-decoration:none}
+.card:hover{border-color:var(--ink)}
+.card h3{margin:.2em 0 .4em}
+.card .meta{font-size:14px;color:var(--mute)}
+.card p{font-size:16px;margin:0 0 .6em}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:8px 0 0}
+.tags li{font-size:12.5px;padding:2px 8px;border:1px solid var(--rule);border-radius:999px;color:var(--mute)}
+.creds{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 1em;padding:0;font-size:15px;color:var(--mute)}
+.creds b{color:var(--ink);font-family:"IBM Plex Sans Condensed",sans-serif;font-size:17px}
+</style>
+<section class="band" id="work" style="background:var(--paper);border-block:1px solid var(--rule)"><div class="wrap">
+<h2 style="margin-top:0">Case studies</h2>
+<p class="text mute">Each of the four main case studies follows the same order: the problem, my role, the decisions I made and why, the result, what went wrong, and what I learned.</p>
+<div class="cards">
+<a class="card" href="esc470.html"><h3>Stochastic EV simulation</h3><p class="meta">ESC470 capstone for Posterity Group, 2026</p><p>An open Python model of a city's EV fleet that estimates how much peak demand managed charging and vehicle-to-grid can reliably reduce.</p><ul class="tags"><li>Python</li><li>Monte Carlo</li><li>Requirements</li><li>Team of 5</li></ul></a>
+<a class="card" href="ieso.html"><h3>Operating limits and study tools</h3><p class="meta">IESO co-op, 2025 to 2026</p><p>Power system studies for a 125&nbsp;MW battery project, and Python tools that automate case preparation and close a long-standing data gap.</p><ul class="tags"><li>PSAT, VSAT, TSAT</li><li>Python tools</li><li>Battery storage</li></ul></a>
+<a class="card" href="utwind-converter.html"><h3>Wind turbine converter and MPPT</h3><p class="meta">UTWind design team, 2024 to 2026</p><p>The team's first working buck-boost converter, designed for 500&nbsp;W and measured at over 85% efficiency, and a tracking algorithm that raised output by around 30%.</p><ul class="tags"><li>Power electronics</li><li>MPPT</li><li>LTSpice, Simulink</li></ul></a>
+<a class="card" href="utwind-leadership.html"><h3>Leading a 40-person power team</h3><p class="meta">UTWind power systems co-lead, 2025 to present</p><p>Restructuring the power systems team into four sub-teams with their own leads, and the documentation new members learn from.</p><ul class="tags"><li>Team structure</li><li>40 members</li><li>Documentation</li></ul></a>
+<a class="card" href="earlier-work.html"><h3>Earlier design work</h3><p class="meta">Merrick &amp; Company, first- and second-year design courses</p><p>Electrical design for nuclear and research laboratories, and my first two team design projects.</p><ul class="tags"><li>Revit</li><li>Lighting design</li><li>Team lead</li></ul></a>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap text">
+<h2 style="margin-top:0">What I am looking for</h2>
+<p>From 2027, I am looking for technical work in energy systems, leaning towards nuclear and power system engineering. I am most interested in roles where the work moves a technology forward or has a visible effect on how the grid is planned and operated. The <a href="next-steps.html">next steps</a> page sets out how I plan to get there, and <a href="how-i-work.html">how I work</a> reflects on the engineer I have become so far.</p>
+</div></section>
+
+</main>
+<footer class="band foot"><div class="wrap">
+<span>Engineering design portfolio, 2026</span>
+<span>Alec MacGregor · alec.macgregor@mail.utoronto.ca · <a href="https://www.linkedin.com/in/alec-macgregor-b1b342276/">LinkedIn</a> · <a href="https://github.com/Alec-Mac">GitHub</a></span>
+</div></footer>
+<script>
+{
+const items=[["esc470.html","ESC470","capstone"],["ieso.html","IESO","co-op"],["utwind-converter.html","Converter","design team"],["utwind-leadership.html","Leadership","design team"],["earlier-work.html","Earlier","2023 to 2024"]];
+const s=document.getElementById('sld');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,n=items.length,narrow=W<520;if(W<200){s.innerHTML="";return;}
+const bx=W*.06,bw=W*.88,by=H*.16,step=bw/n;
+let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+g+=`<line x1="${W/2}" y1="6" x2="${W/2}" y2="${by}" stroke="var(--live)" stroke-width="3"/><circle cx="${W/2}" cy="14" r="8" fill="none" stroke="var(--live)" stroke-width="3"/>`;
+g+=`<rect x="${bx}" y="${by-4}" width="${bw}" height="8" fill="var(--ink)"/>`;
+items.forEach(([href,short,kind],i)=>{const x=bx+step*(i+.5),col='var(--live)',bh=H*.62,by2=by+bh,boxw=Math.min(step-10,130),boxh=narrow?34:48;
+g+=`<a href="${href}" tabindex="-1"><line x1="${x}" y1="${by+4}" x2="${x}" y2="${by2-boxh/2}" stroke="${col}" stroke-width="3"/>`;
+g+=`<rect x="${x-9}" y="${by+H*.18}" width="18" height="18" fill="${col}" stroke="${col}" stroke-width="3"/>`;
+g+=`<rect class="box" x="${x-boxw/2}" y="${by2-boxh/2}" width="${boxw}" height="${boxh}" rx="4" fill="var(--paper)" stroke="${col}" stroke-width="2"/>`;
+g+=`<text x="${x}" y="${by2+5}" text-anchor="middle">${short}</text>`;
+if(!narrow)g+=`<text class="lbl2" x="${x}" y="${by2+boxh/2+20}" text-anchor="middle">${kind}</text>`;
+g+=`</a>`;});
+g+='</svg>';s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

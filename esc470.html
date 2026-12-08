@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stochastic EV simulation · Alec MacGregor</title>
+<meta name="description" content="A team of five built an open Python model that estimates how much of a city's peak electricity demand its electric vehicles could reliably reduce through managed charging and vehicle-to-grid...">
+<meta name="author" content="Alec MacGregor">
+<link rel="canonical" href="https://alec-mac.github.io/esc470.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stochastic EV simulation · Alec MacGregor">
+<meta property="og:description" content="A team of five built an open Python model that estimates how much of a city's peak electricity demand its electric vehicles could reliably reduce through managed charging and vehicle-to-grid...">
+<meta property="og:url" content="https://alec-mac.github.io/esc470.html">
+<meta name="theme-color" content="#f7f8f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312161a'/%3E%3Crect x='6' y='9' width='20' height='3' fill='%23fff'/%3E%3Cpath d='M10 12v9M16 12v11M22 12v9' stroke='%23d9432a' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="name" href="index.html">Alec MacGregor</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#work" aria-current="true">Case studies</a><a href="how-i-work.html">How I work</a><a href="next-steps.html">Next steps</a><a href="resume.html">Resume</a></nav>
+</div></header>
+<main id="main">
+
+<section class="band head" style="background:var(--paper);border-bottom:1px solid var(--rule)"><div class="wrap">
+<p class="crumb"><a href="index.html#work">Case studies</a> · ESC470 Energy Systems Capstone Design, September to December 2026</p>
+<h1>Stochastic EV simulation for Posterity Group</h1>
+<p class="sum">A team of five built an open Python model that estimates how much of a city's peak electricity demand its electric vehicles could reliably reduce through managed charging and vehicle-to-grid (V2G). I wrote the requirements, defined the model's structure, built its data preparation and reliability steps, and ran the full-year tests.</p>
+<div class="facts">
+<div class="hot"><b>8.95&nbsp;MW</b><span>median annual peak reduction, Toronto 2025</span></div>
+<div><b>4,400</b><span>V2G participants for a reliable 10&nbsp;MW, against 23,200 for managed charging</span></div>
+<div><b>20 of 21</b><span>requirements passed, plus all 9 constraints</span></div>
+<div><b>4.6&nbsp;min</b><span>for one simulated year of 10,000 vehicles, against a 12-hour limit</span></div>
+</div>
+</div></section>
+
+<section class="band body"><div class="wrap">
+<article>
+<h2 style="margin-top:0" id="the-problem">The problem</h2>
+<p>Posterity Group, an energy consulting firm, wanted a tool that estimates the hourly charging load of a region's electric vehicle fleet and the flexibility that managed charging and V2G programs could offer at the system peak. Existing tools such as EVI-Pro Lite give an average charging profile. This says little about what a utility could count on in a poor year. The model had to run for a new jurisdiction from its input files, with public data and free, open-source software, letting the client apply it beyond the Toronto case study. The client's main request on the outputs was a set of plots that an analyst could use directly in a case study.</p>
+
+<h2 id="my-role">My role</h2>
+<p>I drafted the System Requirements Specification for the project proposal and rewrote it after instructor and client feedback, giving each requirement a measurable pass criterion. I then defined the ten-step structure of the model, including the inputs and outputs of every function, and shared it with the team as a skeleton notebook so that each member could build their own step and still connect it to the rest.</p>
+<p>My own parts of the code were the Step 3 input preparation (the hourly calendar, holidays, temperature factor and peak window), the Toronto data-preparation notebook, which I later adapted for Los Angeles, and the Step 9 Monte Carlo and reliability step. That step repeats the simulated year across many random seeds and finds the minimum number of participating vehicles for a capacity target. In addition, I designed and ran the full-year and performance tests, produced versions 5.1, 5.3 and 5.4 of the model, and wrote the requirements, design and reliability sections of the final report.</p>
+<p>The part I am proudest of is bringing the model together in its final weeks. Most of the code existed by then, but the full-year tests showed where results needed adjusting, and I used them to direct what each step should change. I worked with F. Gressani on the output figures as well, changing them so that V2G is measured over the 100 highest-demand hours, flexibility is compared against the EV charging load instead of Toronto's total demand (where a 9&nbsp;MW change is too small to see), and reliability is shown as its own figure.</p>
+
+<figure class="dgfig"><div class="scroll"><svg class="dg" viewBox="0 0 760 362" role="img" aria-label="Diagram of the ten-step model in three phases, with the steps I wrote marked" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahd"/></marker></defs><rect class="b mine band" x="10" y="8" width="740" height="26" rx="5"/><text class="t" x="380" y="26" text-anchor="middle">System requirements, and the ten-step structure with the interfaces between steps</text><text class="th" x="125" y="60" text-anchor="middle">Preparation</text><rect class="b mine" x="20" y="72" width="210" height="42" rx="5"/><text class="t" x="125.0" y="90.0" text-anchor="middle">Data preparation notebook</text><text class="ts" x="125.0" y="106.0" text-anchor="middle">Toronto, adapted for Los Angeles</text><rect class="b" x="20" y="124" width="210" height="42" rx="5"/><text class="t" x="125.0" y="142.0" text-anchor="middle">Steps 1 to 2</text><text class="ts" x="125.0" y="158.0" text-anchor="middle">load and check inputs</text><rect class="b mine" x="20" y="176" width="210" height="42" rx="5"/><text class="t" x="125.0" y="194.0" text-anchor="middle">Step 3</text><text class="ts" x="125.0" y="210.0" text-anchor="middle">calendar and peak window</text><rect class="b" x="20" y="228" width="210" height="42" rx="5"/><text class="t" x="125.0" y="246.0" text-anchor="middle">Step 4</text><text class="ts" x="125.0" y="262.0" text-anchor="middle">behaviour parameters</text><rect class="b" x="20" y="280" width="210" height="42" rx="5"/><text class="t" x="125.0" y="298.0" text-anchor="middle">Step 5</text><text class="ts" x="125.0" y="314.0" text-anchor="middle">weighted vehicle sample</text><text class="th" x="380" y="60" text-anchor="middle">Simulation, repeated for each seed</text><rect class="b" x="275" y="72" width="210" height="42" rx="5"/><text class="t" x="380.0" y="90.0" text-anchor="middle">Step 6</text><text class="ts" x="380.0" y="106.0" text-anchor="middle">vehicle trips and battery</text><rect class="b" x="275" y="124" width="210" height="42" rx="5"/><text class="t" x="380.0" y="142.0" text-anchor="middle">Step 7</text><text class="ts" x="380.0" y="158.0" text-anchor="middle">charging load and flexibility</text><rect class="b" x="275" y="176" width="210" height="42" rx="5"/><text class="t" x="380.0" y="194.0" text-anchor="middle">Step 8</text><text class="ts" x="380.0" y="210.0" text-anchor="middle">dispatch and peak reduction</text><text class="th" x="635" y="60" text-anchor="middle">Results</text><rect class="b mine" x="530" y="72" width="210" height="42" rx="5"/><text class="t" x="635.0" y="90.0" text-anchor="middle">Step 9</text><text class="ts" x="635.0" y="106.0" text-anchor="middle">Monte Carlo and reliability</text><rect class="b shared" x="530" y="124" width="210" height="42" rx="5"/><text class="t" x="635.0" y="142.0" text-anchor="middle">Step 10</text><text class="ts" x="635.0" y="158.0" text-anchor="middle">outputs and figures</text><rect class="b mine" x="530" y="176" width="210" height="42" rx="5"/><text class="t" x="635.0" y="194.0" text-anchor="middle">Full-year tests</text><text class="ts" x="635.0" y="210.0" text-anchor="middle">and versions 5.1, 5.3, 5.4</text><line class="a" x1="230" y1="145" x2="271" y2="145" marker-end="url(#ah)"/><line class="a" x1="485" y1="145" x2="526" y2="145" marker-end="url(#ah)"/><path class="a loop" d="M 485 230 C 505 230 505 82 485 82" marker-end="url(#ah)"/><text class="ts" x="498" y="252" text-anchor="middle">50 seeds</text><rect class="b mine" x="20" y="341" width="16" height="14" rx="3"/><text class="ts" x="42" y="352" text-anchor="start">My work</text><rect class="b shared" x="96.19999999999999" y="341" width="16" height="14" rx="3"/><text class="ts" x="118.19999999999999" y="352" text-anchor="start">Shared with a teammate</text><rect class="b " x="271.4" y="341" width="16" height="14" rx="3"/><text class="ts" x="293.4" y="352" text-anchor="start">Teammates</text></svg></div><figcaption>The model's three phases and ten steps. I wrote the requirements, defined the structure and interfaces of all ten steps, wrote the data preparation notebook, Step 3 and Step 9, ran the full-year and performance tests, and checked and reworked the Step 10 outputs with F. Gressani.</figcaption></figure>
+<h2 id="decisions">Decisions</h2>
+<h3>Simulating individual vehicles</h3>
+<p>Three approaches were compared against the client's objectives for accuracy, speed and the number of required inputs, as shown in the table below.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Approach</th><th>Accuracy</th><th>Speed</th><th>Inputs for a new region</th></tr></thead>
+<tbody>
+<tr><td data-l="Approach">Average-vehicle deterministic model</td><td data-l="Accuracy">One answer with no spread, and no check of each driver's next trip</td><td data-l="Speed">Fastest</td><td data-l="Inputs for a new region">Fewest</td></tr>
+<tr><td data-l="Approach">Existing tool (EVI-Pro Lite, emobpy)</td><td data-l="Accuracy">No estimate of reliable capacity</td><td data-l="Speed">Fast</td><td data-l="Inputs for a new region">Not set up to read a new region from files</td></tr>
+<tr><td data-l="Approach"><span class="tick">Selected:</span> stochastic model of individual vehicles</td><td data-l="Accuracy">Spread of outcomes, with each vehicle's state of charge and next trip tracked</td><td data-l="Speed">Minutes per simulated year</td><td data-l="Inputs for a new region">Two required files</td></tr>
+</tbody></table></div>
+<p>The stochastic model was selected, as the client's central question was how much flexibility could be relied on, and a spread of possible years is needed to answer that. The trade-off was a longer run time and more behavioural assumptions to justify, and these were later tested through the sensitivity analysis.</p>
+
+<h3>Defining "reliable"</h3>
+<p>I chose to define reliable capacity as the value met in 9 of 10 simulated years (the 10th percentile across 50 years), measured over the 100 highest-demand hours of the year. An average would overstate what a utility could count on, as it plans for a poor year, and flexibility has the most value when demand is near its peak. I chose to report both the average and the lowest hour of that window, as managed charging can fall to zero in the single worst hour, when few drivers have charging left to delay.</p>
+<figure><img src="img/esc470-reliability.png" alt="Left: reliable capacity in each of 50 simulated years for managed charging and V2G. Right: reliable capacity against the number of participating EVs, with the 10&nbsp;MW target reached at 4,400 V2G participants." loading="lazy"><figcaption>Reliable capacity for Toronto in 2025. Left: each dot is one of 50 simulated years, and the line marks the reliable (10th percentile) value. Right: reliable capacity grows with the number of participants, and the circles mark where each program reaches 10&nbsp;MW.</figcaption></figure>
+
+<h3>A skeleton with fixed interfaces</h3>
+<p>Five people writing one model risked steps that did not fit together at the end. Fixing each function's inputs and outputs at the start let the team work in parallel and test steps separately. The cost was that any later change to an interface touched several people's code, and I therefore kept the structure document current as each step was completed.</p>
+
+<h2 id="result">Result</h2>
+<p>For Toronto's 30,508 battery electric vehicles in 2025, the model estimates 128.7&nbsp;GWh of charging per year, around 0.5% of the city's electricity demand, with an EV peak load of 42.3&nbsp;MW. At the chosen participation rates (25% for managed charging and 10% for V2G), the two programs reduce the annual system peak by a median of 8.95&nbsp;MW. V2G provides a reliable 7.4&nbsp;MW over the average peak hour, and reaching 10&nbsp;MW needs around 4,400 V2G participants, compared with 23,200 for managed charging, roughly three quarters of the current fleet.</p>
+<p>Verification passed 20 of the 21 requirements and all 9 constraints. One simulated year of 10,000 vehicles runs in 4.6 minutes against a 12-hour limit, and doubling the runs from 25 to 50 changes the median annual energy by 0.017%. The same code then ran for Los Angeles with a new set of input files and no code changes, showing that the model transfers between jurisdictions as required.</p>
+
+<h2 id="what-went-wrong">What went wrong</h2>
+<p>Late in the project, testing of the dispatch and reliability steps showed that four requirements (R8 to R11) could not be verified as they were worded. They had to be rewritten after the code already existed, and this cost time during the final verification.</p>
+<p>A result did not match expectations either. On the peak day, V2G sent back far less power than its average capacity over the 100 highest-demand hours suggested. I explained the gap to the team, and we traced it through the model together, with each member checking the step they had written. This led to corrections in the timing of driver behaviour, fleet-vehicle charging and V2G recharging. I released these as versions 5.3 and 5.4, resulting in a more realistic V2G output.</p>
+<p>Part of the gap remained after these corrections: at the year's peak hour V2G was sending back around 0.7&nbsp;MW, against 7.4&nbsp;MW available on average. This comes from the dispatch rule itself. On June 24, the day of the annual peak, the peak window ran from 9 am to 8 pm, and the dispatch sent power back in every one of those hours in order. By the 6 pm peak, as a result, the cars still plugged in had little energy left to give. This became a finding in the final report, along with a recommendation for a dispatch rule that holds energy back for the highest-demand hours.</p>
+<figure><img src="img/esc470-peak-hours.png" alt="Bar chart of the hour of day of the 100 peak-window hours for Toronto and Los Angeles. Los Angeles peaks are concentrated between 2 PM and 5 PM." loading="lazy"><figcaption>Hour of day of the 100 peak-window hours. Toronto's peak hours spread into the evening, and this is part of why V2G energy is spent before the single highest hour.</figcaption></figure>
+<p>Finally, as the model moved from version 5.1 to 5.4, figures, tables and slides drifted out of step with each other. I moved figure generation into the test notebook to produce every figure from saved run outputs, and checked each value in the report against the final run. One requirement, validation against observed charging data (R15), stayed untested, as no suitable public dataset existed, and the report states this limitation openly.</p>
+
+<h2 id="what-i-learned">What I learned</h2>
+<p>The wording of a requirement shapes the design and testing that follow from it. I would now agree each pass criterion with the person who will test it before any code is written.</p>
+<p>Secondly, I learned to separate what a system has available from what it actually delivers. A capacity figure can be correct and still mislead if the reader assumes it will all be used at the moment that matters.</p>
+<p>Lastly, a shared model needs one source of truth for its numbers. Producing every figure from saved outputs made late changes manageable, and it is the habit I would set up on day one of the next team project.</p>
+<nav class="pn" aria-label="More case studies"><span></span><a class="next" href="ieso.html"><span>Next</span>Operating limits and study tools</a></nav>
+</article>
+
+<aside class="side">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-problem">The problem</a></li><li><a href="#my-role">My role</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#result">Result</a></li><li><a href="#what-went-wrong">What went wrong</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></nav>
+<dl>
+<dt>Team</dt><dd>Five Engineering Science students</dd>
+<dt>Client</dt><dd>Posterity Group</dd>
+<dt>My parts</dt><dd>Requirements, model structure, input and data preparation, Monte Carlo and reliability, full-year testing</dd>
+<dt>Tools</dt><dd>Python (NumPy, pandas), Google Colab, public IESO, Statistics Canada and Ontario data</dd>
+<dt>CEAB competencies shown</dt><dd>Individual and team work, communication, impact of engineering on society and the environment</dd>
+<dt>Code</dt><dd><a href="https://github.com/francogres/stochastic-ev-simulation">Project repository on GitHub</a></dd>
+</dl>
+</aside>
+</div></section>
+
+</main>
+<footer class="band foot"><div class="wrap">
+<span><a href="index.html#work">All case studies</a></span>
+<span>Alec MacGregor · alec.macgregor@mail.utoronto.ca · <a href="https://www.linkedin.com/in/alec-macgregor-b1b342276/">LinkedIn</a> · <a href="https://github.com/Alec-Mac">GitHub</a></span>
+</div></footer>
+
+</body>
+</html>
