@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I work</title>
+<meta name="claude:search" content="A reflection page from an engineering portfolio: how the author's approach to design changed across their undergraduate degree, the habits they now rely on, their strongest and weakest skills with evidence, and how their work maps to accreditation competencies.">
+<meta name="description" content="Design portfolio of Alec MacGregor, Engineering Science (Energy Systems), University of Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="name" href="index.html">Alec MacGregor</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#work">Case studies</a><a href="how-i-work.html" aria-current="page">How I work</a><a href="next-steps.html">Next steps</a><a href="resume.html">Resume</a></nav>
+</div></header>
+
+<section class="band head" style="background:var(--paper);border-bottom:1px solid var(--rule)"><div class="wrap">
+<p class="crumb">Reflection</p>
+<h1>How I work</h1>
+<p class="sum">This page reflects on the engineer I have become over my degree, drawing on the case studies in this portfolio. It is the reflective part of my ESC470 design portfolio, and the <a href="next-steps.html">next steps</a> page looks forward.</p>
+</div></section>
+
+<section class="band body"><div class="wrap">
+<article>
+<h2 style="margin-top:0">How my approach changed</h2>
+<ol class="timeline">
+<li><span class="when">2023, first-year design course</span>I led a team for the first time, on a <a href="earlier-work.html">zoo enrichment device</a>. I set up our tasks in Asana, but most of my attention went to the zoo's staff and the prototype.</li>
+<li><span class="when">2024, second-year design course and Merrick</span>Leading a team of six, I started to treat the process as part of the design, with minutes, a tracker and regular updates. That summer, at Merrick, I learned how much a detailed design depends on every value being checked.</li>
+<li><span class="when">2024 to 2025, UTWind designer</span>I learned power electronics by building it, and found that a design that works in LTSpice can still fail on the bench when its sensors do not work.</li>
+<li><span class="when">2025 to 2026, IESO and UTWind lead</span>At the IESO I learned to question a model before its results, and to write tools that remove manual steps. At UTWind I took on a team of 40, which pulled me out of the detail and made me design the team's structure as carefully as its circuits.</li>
+<li><span class="when">2026, ESC470</span>The capstone brought these together. I wrote the requirements, set the model's structure so five people could work in parallel, and used testing to steer the final changes.</li>
+</ol>
+
+<h2>The habits I rely on now</h2>
+<h3>I check the model before I trust the result</h3>
+<p>At the IESO, a study case underestimated circuit loading by nearly half, and I reconciled it with the system impact assessment before setting limits. In ESC470, I questioned a V2G result that did not match its average capacity, which led the team to three corrections in the model. At UTWind, I fixed the sensing before writing the tracking algorithm, as an algorithm with bad measurements gives confident wrong answers.</p>
+
+<h3>I design the structure of the work</h3>
+<p>Splitting work into parts with clear interfaces lets people work in parallel without losing track of the whole. I did this with the ten-step skeleton in ESC470 and with the four sub-teams at UTWind, and the idea started with the task tracker in my second-year design project.</p>
+
+<h3>I automate work that repeats</h3>
+<p>When a task repeats, I write a tool for it. At the IESO this cut case preparation time by two to three times and exposed a decade-old data error. In ESC470 I moved figure generation into the test notebook, so every figure came from saved outputs, and at UTWind I built a Python dashboard that logs the e-load in real time.</p>
+
+<h3>I write things down for the next person</h3>
+<p>Student teams lose what they know every year as members graduate. I rewrote UTWind's Hardware Design Process for new members and kept the ESC470 structure document current as each step changed.</p>
+
+<h2>Strengths and weaknesses</h2>
+<p>My strongest skills are integration and verification: taking parts built by different people, testing the whole, and finding where the results do not add up. ESC470 and the IESO studies are the clearest evidence of both.</p>
+<p>My clearest weakness has been getting too deep into the detail of some tasks, at the cost of the bigger picture. As a designer, my attention went to the part in front of me. Leading UTWind's power team changed this: with 40 members and four sub-teams, my job became seeing how the parts fit, deciding where effort should go and trusting the project leads with the detail. My integration role in ESC470 used the same skill, and I now check where a task fits in the whole before going deep into it.</p>
+<p>Writing this portfolio also showed me a related pattern. I have tended to plan verification and record-keeping after the design instead of with it. In ESC470, four requirements had to be rewritten after the code existed, as they could not be tested as worded. At the IESO, I did not record what changed between versions of my base cases. At UTWind, the buck-boost board was finalized close to competition and never tested at full power. I now set the test plan and the record of changes at the start, which I describe on the next steps page.</p>
+<p>My other gap is depth. I learned protection schemes and dynamic studies on the job at the IESO, and my nuclear knowledge so far comes from coursework and one summer of electrical design on a nuclear project. Both are areas I want to grow in.</p>
+
+<h2>CEAB competencies</h2>
+<p>The table below links the CEAB competencies named in the ESC470 portfolio guidelines to the evidence in this portfolio.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Competency</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td data-l="Competency">Individual and team work</td><td data-l="Evidence">Defining a structure that let five people build one model in <a href="esc470.html">ESC470</a>; restructuring a 40-person team at <a href="utwind-leadership.html">UTWind</a>; tracing the V2G gap with each teammate checking their own step</td></tr>
+<tr><td data-l="Competency">Communication skills</td><td data-l="Evidence">Requirements with measurable pass criteria and the requirements, design and reliability sections of the ESC470 report; UTWind's Hardware Design Process document</td></tr>
+<tr><td data-l="Competency">Professionalism</td><td data-l="Evidence">Studies that informed System Control Orders at the <a href="ieso.html">IESO</a>, handled under its confidentiality; stating the untested ESC470 requirement openly in the final report</td></tr>
+<tr><td data-l="Competency">Impact of engineering on society and the environment</td><td data-l="Evidence">Estimating how much EV flexibility Toronto's grid could rely on; operating limits that let a large battery support the grid; passive cooling for housing in Côte d'Ivoire</td></tr>
+<tr><td data-l="Competency">Economics and project management</td><td data-l="Evidence">Sub-teams with project leads at UTWind; re-planning around a lost generator order; ESC470 version control and release testing</td></tr>
+<tr><td data-l="Competency">Life-long learning</td><td data-l="Evidence">Learning power electronics through UTWind and protection schemes and dynamic studies at the IESO, outside my courses</td></tr>
+<tr><td data-l="Competency">Ethics and equity</td><td data-l="Evidence">The competency with the least evidence here, beyond designing passive cooling for government housing in my second-year project. It is one I want to build deliberately in industry.</td></tr>
+</tbody></table></div>
+</article>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+<span>Engineering design portfolio, 2026</span>
+<span>Alec MacGregor · alec.macgregor@mail.utoronto.ca · <a href="https://www.linkedin.com/in/alec-macgregor-b1b342276/">LinkedIn</a> · <a href="https://github.com/Alec-Mac">GitHub</a></span>
+</div></footer>
+
+</body>
+</html>
